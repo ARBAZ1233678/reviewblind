@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ReviewBlind — Think First. Review Smarter.",
+  title: "ReviewBlind — Code Review Study",
   description:
-    "An experimentation-driven AI-assisted code review platform investigating automation bias and developer decision accuracy.",
+    "A voluntary study using five JavaScript code review challenges and prewritten recommendations.",
 };
 
 export default function RootLayout({

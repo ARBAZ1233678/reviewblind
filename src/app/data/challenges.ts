@@ -1,4 +1,5 @@
 
+
 import type { Challenge } from "../types";
 
 export const challenges: Challenge[] = [

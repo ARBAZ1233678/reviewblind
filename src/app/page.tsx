@@ -6,7 +6,6 @@ import {
   Brain,
   Code2,
   FlaskConical,
-  GitFork,
   GitBranch,
   ShieldCheck,
   Terminal,
@@ -22,15 +21,15 @@ const features = [
   },
   {
     icon: Brain,
-    title: "Understand automation bias",
+    title: "Evaluate recommendations",
     description:
-      "Explore how the order of AI feedback influences independent human judgment.",
+      "Review code alongside prewritten AI recommendations.",
   },
   {
     icon: FlaskConical,
     title: "Powered by Flagsmith",
     description:
-      "Compare two review experiences using controlled feature flag experimentation.",
+      "Flagsmith assigns a review experience when you agree to participate.",
   },
 ];
 
@@ -61,15 +60,6 @@ export default function Home() {
               How it works
             </a>
 
-            <a
-              href="https://github.com/ARBAZ1233678/reviewblind"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-white"
-            >
-              <GitFork size={17} />
-              GitHub
-            </a>
           </div>
 
           <Link
@@ -106,10 +96,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">
-              Does AI make developers better reviewers, or does
-              it influence their judgment? ReviewBlind puts that
-              question to the test through controlled
-              experimentation.
+              Review five JavaScript snippets and decide whether each implementation meets its requirements.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
@@ -227,7 +214,7 @@ export default function Home() {
           {[
             ["05", "Code Challenges"],
             ["02", "Review Experiences"],
-            ["50:50", "Traffic Allocation"],
+            ["5–10", "Minutes"],
             ["01", "Primary Success Metric"],
           ].map(([value, label]) => (
             <div key={label} className="text-center">
@@ -300,87 +287,14 @@ export default function Home() {
           </div>
 
           <h2 className="mt-4 text-4xl font-bold">
-            Two experiences. One hypothesis.
+            About the review study
           </h2>
 
           <p className="mt-4 max-w-2xl leading-7 text-slate-400">
-            Participants are assigned to one of two review
-            experiences. Both groups evaluate identical challenges
-            and receive identical AI feedback, with only the order
-            of interaction changing.
+            Both review experiences use the same five challenges and the same prewritten
+            AI recommendations. The recommendations are controlled experimental content
+            and may be inaccurate. Participation is voluntary and you may leave at any time.
           </p>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {[
-              {
-                name: "AI-first",
-                label: "Control",
-                steps: [
-                  "View AI feedback",
-                  "Inspect the code",
-                  "Submit final decision",
-                ],
-              },
-              {
-                name: "Human-first",
-                label: "Treatment",
-                steps: [
-                  "Inspect the code",
-                  "Record independent judgment",
-                  "View AI feedback",
-                  "Submit final decision",
-                ],
-              },
-            ].map((variant) => (
-              <div
-                key={variant.name}
-                className="rounded-2xl border border-white/10 bg-[#10141c] p-7"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-400">
-                    {variant.label}
-                  </span>
-
-                  <span className="text-xl font-bold text-emerald-400">
-                    50%
-                  </span>
-                </div>
-
-                <h3 className="mt-3 text-2xl font-bold">
-                  {variant.name}
-                </h3>
-
-                <div className="mt-6 space-y-3">
-                  {variant.steps.map((step, index) => (
-                    <div
-                      key={step}
-                      className="flex items-center gap-4 rounded-lg bg-white/5 p-3"
-                    >
-                      <span className="font-mono text-xs text-emerald-400">
-                        0{index + 1}
-                      </span>
-
-                      <span className="text-sm text-slate-300">
-                        {step}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-6">
-            <p className="text-sm font-semibold text-emerald-400">
-              Research hypothesis
-            </p>
-
-            <p className="mt-2 leading-7 text-slate-300">
-              Independent reasoning before exposure to AI feedback
-              may improve final code review accuracy and reduce
-              susceptibility to incorrect AI recommendations.
-            </p>
-          </div>
 
         </div>
       </section>
@@ -388,7 +302,7 @@ export default function Home() {
       {/* Final CTA */}
       <section className="mx-auto max-w-7xl px-6 py-24 text-center">
         <h2 className="text-4xl font-bold">
-          How much do you trust AI?
+          Ready to review?
         </h2>
 
         <p className="mt-4 text-slate-400">
@@ -411,14 +325,6 @@ export default function Home() {
 
           <span>Built for Toggle Wars · Powered by Flagsmith</span>
 
-          <a
-            href="https://github.com/ARBAZ1233678/reviewblind"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white"
-          >
-            <GitFork size={20} />
-          </a>
         </div>
       </footer>
 

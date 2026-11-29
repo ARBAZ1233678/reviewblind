@@ -22,6 +22,27 @@ export interface Challenge {
   aiFeedback: AIFeedback;
 }
 
+export type ReviewChallenge = Omit<Challenge, "aiFeedback"> & {
+  aiFeedback?: AIFeedback;
+};
+
+export type ReviewSession =
+  | { state: "closed" | "ready" }
+  | {
+      state: "active";
+      variant: ReviewVariant;
+      challenge: ReviewChallenge;
+      current: number;
+      total: number;
+      initialDecision: Decision | null;
+    }
+  | {
+      state: "complete";
+      result: ReviewResult;
+      telemetry: "delivered" | "pending";
+      canRetryTelemetry: boolean;
+    };
+
 export interface ReviewAnswer {
   challengeId: string;
   initialDecision?: Decision;
